@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=393">
+<title>CivicReport Mobile - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; display: flex; justify-content: center; }
+  .phone { width: 393px; min-height: 852px; background: #f8fafc; overflow: hidden; }
+  .scroll { padding: 20px; padding-bottom: 80px; }
+
+  /* Header */
+  .welcome { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .welcome-text { font-size: 14px; color: #64748b; font-weight: 600; }
+  .welcome-name { font-size: 22px; font-weight: 900; color: #0f172a; }
+  .avatar { width: 48px; height: 48px; border-radius: 24px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; text-transform: uppercase; }
+
+  /* Hero Card */
+  .hero-card { background: #0f172a; border-radius: 28px; padding: 24px; margin-bottom: 28px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+  .hero-title { color: #fff; font-size: 20px; font-weight: 900; }
+  .hero-desc { color: #cbd5e1; font-size: 13px; line-height: 1.4; margin-top: 8px; margin-bottom: 20px; }
+  .hero-btn { background: #fff; border-radius: 14px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 16px; border: none; cursor: pointer; }
+  .hero-btn span { color: #0f172a; font-size: 13px; font-weight: 700; }
+
+  /* Stats */
+  .section-title { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 16px; }
+  .stats-row { display: flex; gap: 12px; margin-bottom: 28px; }
+  .stat-card { flex: 1; background: #fff; border-radius: 20px; padding: 16px; border: 1px solid #e2e8f0; }
+  .stat-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .stat-icon.blue { background: #eff6ff; }
+  .stat-icon.green { background: #f0fdf4; }
+  .stat-icon.yellow { background: #fef9c3; }
+  .stat-num { font-size: 24px; font-weight: 900; color: #0f172a; }
+  .stat-label { font-size: 11px; color: #64748b; font-weight: 600; margin-top: 2px; }
+
+  /* Reports */
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; margin-bottom: 12px; }
+  .see-all { font-size: 13px; color: #64748b; font-weight: 700; }
+  .report-card { background: #fff; border-radius: 24px; border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 16px; display: flex; height: 124px; }
+  .report-img { width: 100px; height: 100%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .report-info { flex: 1; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .report-header { display: flex; justify-content: space-between; align-items: center; }
+  .report-cat { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+  .status-badge { padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 800; }
+  .status-badge.green { background: rgba(34,197,94,0.08); color: #22c55e; }
+  .status-badge.yellow { background: rgba(234,179,8,0.08); color: #eab308; }
+  .status-badge.red { background: rgba(239,68,68,0.08); color: #ef4444; }
+  .report-title { font-size: 14px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .report-desc { font-size: 11px; color: #64748b; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .report-footer { display: flex; justify-content: space-between; align-items: center; }
+  .report-loc { font-size: 11px; color: #94a3b8; font-weight: 500; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Bottom Tab */
+  .tab-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 393px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; padding: 8px 0 20px; }
+  .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: #94a3b8; text-decoration: none; }
+  .tab-item.active { color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="scroll">
+      <div class="welcome">
+        <div>
+          <div class="welcome-text">Selamat datang,</div>
+          <div class="welcome-name">Budi Santoso</div>
+        </div>
+        <div class="avatar">B</div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-title">Ada Fasilitas Publik Rusak?</div>
+        <div class="hero-desc">Laporkan jalan berlubang, lampu jalan mati, sampah menumpuk, atau kerusakan fasilitas umum lainnya sekarang juga!</div>
+        <button class="hero-btn"><span>Laporkan Kerusakan</span> <i data-lucide="plus" style="width:16px;height:16px;color:#0f172a"></i></button>
+      </div>
+
+      <div class="section-title">Statistik Laporan Anda</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i data-lucide="trending-up" style="width:22px;height:22px;color:#2563eb"></i></div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Laporan Aktif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i data-lucide="check-circle-2" style="width:22px;height:22px;color:#16a34a"></i></div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon yellow"><i data-lucide="clock-3" style="width:22px;height:22px;color:#ca8a04"></i></div>
+          <div class="stat-num">2</div>
+          <div class="stat-label">Tertunda</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title" style="margin-bottom:0">Laporan Terbaru</div>
+        <div class="see-all">Lihat Semua</div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:32px;height:32px;color:#94a3b8"></i></div>
+        <div class="report-info">
+          <div class="report-header"><span class="report-cat">Infrastruktur</span><span class="status-badge green">Disetujui</span></div>
+          <div class="report-title">Jalan Berlubang di Jl. Sudirman</div>
+          <div class="report-desc">Jalan berlubang besar di depan kantor pos yang membahayakan pengendara.</div>
+          <div class="report-footer"><span class="report-loc">📍 Jl. Sudirman No. 45</span><i data-lucide="chevron-right" style="width:16px;height:16px;color:#94a3b8"></i></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:32px;height:32px;color:#94a3b8"></i></div>
+        <div class="report-info">
+          <div class="report-header"><span class="report-cat">Keamanan</span><span class="status-badge yellow">Tertunda</span></div>
+          <div class="report-title">Lampu Jalan Mati di Perumahan Griya</div>
+          <div class="report-desc">Lampu jalan sudah mati selama 1 minggu, area gelap dan rawan.</div>
+          <div class="report-footer"><span class="report-loc">📍 Perumahan Griya Indah</span><i data-lucide="chevron-right" style="width:16px;height:16px;color:#94a3b8"></i></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:32px;height:32px;color:#94a3b8"></i></div>
+        <div class="report-info">
+          <div class="report-header"><span class="report-cat">Sanitasi</span><span class="status-badge red">Ditolak</span></div>
+          <div class="report-title">Sampah Menumpuk di Pasar Lama</div>
+          <div class="report-desc">Tumpukan sampah menggunung dan menimbulkan bau tidak sedap.</div>
+          <div class="report-footer"><span class="report-loc">📍 Pasar Lama, Blok A</span><i data-lucide="chevron-right" style="width:16px;height:16px;color:#94a3b8"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <a href="#" class="tab-item active"><i data-lucide="home" style="width:20px;height:20px"></i>Home</a>
+      <a href="mobile-my-reports.html" class="tab-item"><i data-lucide="file-text" style="width:20px;height:20px"></i>Reports</a>
+      <a href="mobile-notifications.html" class="tab-item"><i data-lucide="bell" style="width:20px;height:20px"></i>Notifikasi</a>
+      <a href="mobile-profile.html" class="tab-item"><i data-lucide="user" style="width:20px;height:20px"></i>Profil</a>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

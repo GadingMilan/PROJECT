@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>CivicReport - Dashboard Warga</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+
+  /* Navbar */
+  .navbar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #e2e8f0; background: rgba(255,255,255,0.8); backdrop-filter: blur(24px); }
+  .navbar-inner { max-width: 1700px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; }
+  .logo { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; color: #0f172a; text-decoration: none; }
+  .nav-menu { display: flex; align-items: center; gap: 6px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; border-radius: 16px; padding: 10px 16px; font-size: 12px; font-weight: 600; color: #475569; text-decoration: none; transition: all 0.2s; }
+  .nav-item.active { background: #0f172a; color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+  .nav-item:not(.active):hover { background: #f1f5f9; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .search-box { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 10px 16px; }
+  .search-box input { width: 180px; background: transparent; border: none; outline: none; font-size: 12px; color: #0f172a; }
+  .profile-btn { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 8px 12px; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .profile-avatar { width: 30px; height: 30px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .profile-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+
+  /* Content */
+  .content { max-width: 1280px; margin: 0 auto; padding: 40px 24px 40px; }
+
+  /* Hero Banner */
+  .hero-banner { position: relative; overflow: hidden; border-radius: 40px; background: linear-gradient(135deg, #0f172a, #1e293b, #334155); padding: 40px; color: #fff; box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+  .hero-glow { position: absolute; right: -100px; top: -100px; width: 250px; height: 250px; border-radius: 50%; background: rgba(255,255,255,0.1); filter: blur(60px); }
+  .hero-banner .label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 3.2px; color: #cbd5e1; }
+  .hero-banner h1 { margin-top: 20px; font-size: 60px; font-weight: 900; line-height: 1.1; letter-spacing: -2px; }
+  .hero-banner p { margin-top: 24px; font-size: 18px; line-height: 2; color: #cbd5e1; }
+  .hero-btn { margin-top: 32px; display: inline-flex; align-items: center; gap: 8px; border-radius: 16px; background: #fff; padding: 16px 28px; font-weight: 600; color: #0f172a; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+  /* Stats */
+  .stats-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .stat-card { border-radius: 32px; border: 1px solid #e2e8f0; background: #fff; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .stat-card .top { display: flex; align-items: center; justify-content: space-between; }
+  .stat-card .label { font-size: 14px; color: #64748b; }
+  .stat-card h2 { margin-top: 16px; font-size: 48px; font-weight: 900; color: #0f172a; }
+  .stat-icon { padding: 16px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+  .stat-icon.blue { background: #dbeafe; color: #1d4ed8; }
+  .stat-icon.green { background: #dcfce7; color: #15803d; }
+  .stat-icon.yellow { background: #fef9c3; color: #a16207; }
+
+  /* Recent Reports */
+  .section-header { margin-top: 48px; display: flex; align-items: center; justify-content: space-between; }
+  .section-header h2 { font-size: 40px; font-weight: 900; letter-spacing: -1px; }
+  .section-header p { margin-top: 12px; font-size: 18px; color: #64748b; }
+  .btn-outline { border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 16px 24px; font-weight: 500; color: #334155; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .reports-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .report-card { overflow: hidden; border-radius: 36px; border: 1px solid #e2e8f0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.03); transition: all 0.3s; }
+  .report-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .report-img { height: 260px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; position: relative; overflow: hidden; }
+  .report-img img { width: 100%; height: 100%; object-fit: cover; }
+  .status-float { position: absolute; right: 20px; top: 20px; border-radius: 9999px; background: #fff; padding: 8px 16px; font-size: 14px; font-weight: 600; color: #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .report-body { padding: 28px; }
+  .report-user { display: flex; align-items: center; gap: 16px; }
+  .user-avatar { width: 56px; height: 56px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-transform: uppercase; }
+  .user-info h3 { font-weight: 700; color: #0f172a; }
+  .user-info p { font-size: 14px; color: #64748b; }
+  .report-body h2 { margin-top: 24px; font-size: 30px; font-weight: 900; line-height: 1.2; }
+  .report-body .desc { margin-top: 16px; line-height: 2; color: #64748b; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .report-meta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 14px; color: #64748b; }
+  .report-meta .meta-item { display: flex; align-items: center; gap: 8px; }
+  .report-footer { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; }
+  .report-footer p { font-size: 14px; font-weight: 500; color: #94a3b8; }
+  .btn-detail { border-radius: 16px; background: #0f172a; padding: 12px 20px; font-weight: 600; color: #fff; border: none; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">CivicReport</a>
+      <div class="nav-menu">
+        <a href="#" class="nav-item active"><i data-lucide="layout-dashboard" style="width:15px;height:15px"></i> Dashboard</a>
+        <a href="web-my-reports.html" class="nav-item"><i data-lucide="file-text" style="width:15px;height:15px"></i> My Reports</a>
+        <a href="#" class="nav-item"><i data-lucide="map" style="width:15px;height:15px"></i> Maps</a>
+        <a href="web-notifications.html" class="nav-item"><i data-lucide="bell" style="width:15px;height:15px"></i> Notifications</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i data-lucide="search" style="width:15px;height:15px;color:#94a3b8"></i>
+          <input type="text" placeholder="Search approved reports...">
+        </div>
+        <a href="web-profile.html" class="profile-btn">
+          <div class="profile-avatar">B</div>
+          <div class="profile-name">Budi Santoso</div>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="content">
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-glow"></div>
+      <div style="position:relative;max-width:768px;">
+        <p class="label">Dashboard Warga</p>
+        <h1>Selamat datang kembali, Budi.</h1>
+        <p>Pantau laporan infrastruktur dan masalah publik yang terjadi di sekitar kota Anda secara real-time.</p>
+        <button class="hero-btn">Buat Laporan Baru <i data-lucide="arrow-right" style="width:18px;height:18px"></i></button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="top">
+          <div><p class="label">Laporan Aktif</p><h2>3</h2></div>
+          <div class="stat-icon blue"><i data-lucide="trending-up" style="width:28px;height:28px"></i></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="top">
+          <div><p class="label">Laporan Selesai</p><h2>12</h2></div>
+          <div class="stat-icon green"><i data-lucide="check-circle-2" style="width:28px;height:28px"></i></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="top">
+          <div><p class="label">Menunggu Peninjauan</p><h2>2</h2></div>
+          <div class="stat-icon yellow"><i data-lucide="clock-3" style="width:28px;height:28px"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Reports -->
+    <div class="section-header">
+      <div>
+        <h2>Laporan Terbaru</h2>
+        <p>Keluhan infrastruktur dan publik terbaru yang Anda ajukan.</p>
+      </div>
+      <button class="btn-outline">Lihat Semua</button>
+    </div>
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="report-img">
+          <i data-lucide="map-pinned" style="width:48px;height:48px"></i>
+          <div class="status-float">Disetujui</div>
+        </div>
+        <div class="report-body">
+          <div class="report-user">
+            <div class="user-avatar">B</div>
+            <div class="user-info"><h3>Budi Santoso</h3><p>Pelapor</p></div>
+          </div>
+          <h2>Jalan Berlubang di Jl. Sudirman</h2>
+          <p class="desc">Jalan berlubang besar di depan kantor pos yang sudah berlangsung selama 2 minggu dan membahayakan pengendara motor.</p>
+          <div class="report-meta">
+            <div class="meta-item"><i data-lucide="map-pinned" style="width:16px;height:16px"></i> Jl. Sudirman No. 45</div>
+            <div class="meta-item"><i data-lucide="clock-3" style="width:16px;height:16px"></i> 06/08/2026</div>
+          </div>
+          <div class="report-footer">
+            <p>#RPT-001</p>
+            <button class="btn-detail">Lihat Detail</button>
+          </div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-img">
+          <i data-lucide="map-pinned" style="width:48px;height:48px"></i>
+          <div class="status-float">Tertunda</div>
+        </div>
+        <div class="report-body">
+          <div class="report-user">
+            <div class="user-avatar">B</div>
+            <div class="user-info"><h3>Budi Santoso</h3><p>Pelapor</p></div>
+          </div>
+          <h2>Lampu Jalan Mati di Perumahan Griya</h2>
+          <p class="desc">Lampu jalan di area perumahan Griya Indah sudah mati selama 1 minggu, menyebabkan area gelap dan rawan kecelakaan di malam hari.</p>
+          <div class="report-meta">
+            <div class="meta-item"><i data-lucide="map-pinned" style="width:16px;height:16px"></i> Perumahan Griya Indah</div>
+            <div class="meta-item"><i data-lucide="clock-3" style="width:16px;height:16px"></i> 05/08/2026</div>
+          </div>
+          <div class="report-footer">
+            <p>#RPT-002</p>
+            <button class="btn-detail">Lihat Detail</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1,
+    "name": "Super Admin",
+    "email": "superadmin@gmail.com",
+    "password": "123456",
+    "role": "superadmin"
+  },
+  {
+    "id": 2,
+    "name": "Admin1",
+    "email": "admin@gmail.com",
+    "password": "123456",
+    "role": "admin",
+    "phone": "",
+    "address": "",
+    "avatar": "http://localhost:5000/uploads/avatars/avatar-1779637454078-680996213.png"
+  },
+  {
+    "id": 3,
+    "name": "User",
+    "email": "user@gmail.com",
+    "password": "123456",
+    "role": "user"
+  },
+  {
+    "id": 4,
+    "name": "John Doe Updated",
+    "email": "john@gmail.com",
+    "nik": "1234567890123456",
+    "password": "password123",
+    "role": "user",
+    "phone": "+62812345678",
+    "address": "Jakarta, Indonesia"
+  },
+  {
+    "id": 5,
+    "name": "ila",
+    "email": "dandi@gmail.com",
+    "nik": "12345678909876",
+    "password": "1234567",
+    "role": "user",
+    "phone": "",
+    "address": "",
+    "avatar": "http://localhost:5000/uploads/avatars/avatar-1779629063951-76517979.png"
+  },
+  {
+    "id": 6,
+    "name": "Citizen Test",
+    "email": "citizen@gmail.com",
+    "nik": "1122334455667788",
+    "password": "password123",
+    "role": "user"
+  }
+]

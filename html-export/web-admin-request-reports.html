@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>CivicReport - Admin Moderasi Laporan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; padding: 40px 24px; }
+  .content { max-width: 1280px; margin: 0 auto; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .page-header .label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 3.2px; color: #94a3b8; }
+  .page-header h1 { margin-top: 16px; font-size: 48px; font-weight: 900; letter-spacing: -1px; }
+  .page-header p { margin-top: 16px; max-width: 768px; font-size: 18px; line-height: 2; color: #64748b; }
+  .search-row { margin-top: 40px; display: flex; gap: 16px; }
+  .search-input { flex: 1; display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .search-input input { flex: 1; border: none; outline: none; font-size: 16px; background: transparent; font-family: 'Inter', sans-serif; }
+  .filter-btn { display: flex; align-items: center; gap: 8px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 20px 24px; font-weight: 500; color: #334155; font-size: 14px; cursor: pointer; }
+  .table-card { margin-top: 32px; border-radius: 32px; border: 1px solid #e2e8f0; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #f8fafc; }
+  th { padding: 20px 24px; text-align: left; font-size: 14px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e2e8f0; }
+  td { padding: 20px 24px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+  .citizen-cell { display: flex; align-items: center; gap: 12px; }
+  .citizen-avatar { width: 40px; height: 40px; border-radius: 12px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+  .citizen-name { font-weight: 700; color: #0f172a; }
+  .citizen-email { font-size: 12px; color: #94a3b8; }
+  .title-cell { font-weight: 600; color: #0f172a; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-badge { display: inline-block; border-radius: 9999px; background: #f1f5f9; padding: 4px 12px; font-size: 12px; font-weight: 600; color: #475569; }
+  .status-badge { display: inline-block; border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+  .status-badge.pending { background: #fef9c3; color: #a16207; }
+  .status-badge.approved { background: #dcfce7; color: #15803d; }
+  .status-badge.rejected { background: #fee2e2; color: #dc2626; }
+  .action-btns { display: flex; gap: 8px; }
+  .btn-approve { border-radius: 12px; background: #22c55e; padding: 8px 14px; color: #fff; border: none; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .btn-reject { border-radius: 12px; background: #ef4444; padding: 8px 14px; color: #fff; border: none; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .btn-view { border-radius: 12px; background: #f1f5f9; padding: 8px 14px; color: #475569; border: none; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  tr:hover { background: #fafbfc; }
+</style>
+</head>
+<body>
+  <div class="content">
+    <div class="page-header">
+      <div>
+        <p class="label">Panel Moderasi</p>
+        <h1>Pengajuan Laporan</h1>
+        <p>Tinjau dan moderasi laporan yang diajukan oleh warga. Setujui atau tolak pengajuan berdasarkan kelayakan.</p>
+      </div>
+    </div>
+    <div class="search-row">
+      <div class="search-input">
+        <i data-lucide="search" style="width:22px;height:22px;color:#94a3b8"></i>
+        <input type="text" placeholder="Cari berdasarkan judul, pelapor, atau lokasi...">
+      </div>
+      <button class="filter-btn"><i data-lucide="sliders-horizontal" style="width:18px;height:18px"></i> Filter</button>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Pelapor</th>
+            <th>Judul Laporan</th>
+            <th>Kategori</th>
+            <th>Lokasi</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="citizen-cell"><div class="citizen-avatar">A</div><div><div class="citizen-name">Ahmad Fauzi</div><div class="citizen-email">ahmad@email.com</div></div></div></td>
+            <td class="title-cell">Jembatan Retak di Menteng</td>
+            <td><span class="cat-badge">Infrastruktur</span></td>
+            <td>Jl. Menteng Raya</td>
+            <td><span class="status-badge pending">Tertunda</span></td>
+            <td>08/06/2026</td>
+            <td><div class="action-btns"><button class="btn-approve"><i data-lucide="check" style="width:14px;height:14px"></i> Setuju</button><button class="btn-reject"><i data-lucide="x" style="width:14px;height:14px"></i> Tolak</button><button class="btn-view"><i data-lucide="eye" style="width:14px;height:14px"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><div class="citizen-cell"><div class="citizen-avatar">S</div><div><div class="citizen-name">Siti Rahmawati</div><div class="citizen-email">siti@email.com</div></div></div></td>
+            <td class="title-cell">Saluran Air Tersumbat di Cempaka</td>
+            <td><span class="cat-badge">Sanitasi</span></td>
+            <td>Kel. Cempaka Putih</td>
+            <td><span class="status-badge pending">Tertunda</span></td>
+            <td>07/06/2026</td>
+            <td><div class="action-btns"><button class="btn-approve"><i data-lucide="check" style="width:14px;height:14px"></i> Setuju</button><button class="btn-reject"><i data-lucide="x" style="width:14px;height:14px"></i> Tolak</button><button class="btn-view"><i data-lucide="eye" style="width:14px;height:14px"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><div class="citizen-cell"><div class="citizen-avatar">B</div><div><div class="citizen-name">Budi Santoso</div><div class="citizen-email">budi@email.com</div></div></div></td>
+            <td class="title-cell">Jalan Berlubang di Jl. Sudirman</td>
+            <td><span class="cat-badge">Infrastruktur</span></td>
+            <td>Jl. Sudirman No. 45</td>
+            <td><span class="status-badge approved">Disetujui</span></td>
+            <td>06/06/2026</td>
+            <td><div class="action-btns"><button class="btn-view"><i data-lucide="eye" style="width:14px;height:14px"></i> Detail</button></div></td>
+          </tr>
+          <tr>
+            <td><div class="citizen-cell"><div class="citizen-avatar">R</div><div><div class="citizen-name">Rina Kartika</div><div class="citizen-email">rina@email.com</div></div></div></td>
+            <td class="title-cell">Lampu Jalan Mati di Griya Indah</td>
+            <td><span class="cat-badge">Keamanan</span></td>
+            <td>Perumahan Griya Indah</td>
+            <td><span class="status-badge rejected">Ditolak</span></td>
+            <td>05/06/2026</td>
+            <td><div class="action-btns"><button class="btn-view"><i data-lucide="eye" style="width:14px;height:14px"></i> Detail</button></div></td>
+          </tr>
+          <tr>
+            <td><div class="citizen-cell"><div class="citizen-avatar">D</div><div><div class="citizen-name">Dedi Kurniawan</div><div class="citizen-email">dedi@email.com</div></div></div></td>
+            <td class="title-cell">Trotoar Rusak di Jl. Gatot Subroto</td>
+            <td><span class="cat-badge">Transportasi</span></td>
+            <td>Jl. Gatot Subroto KM 5</td>
+            <td><span class="status-badge pending">Tertunda</span></td>
+            <td>04/06/2026</td>
+            <td><div class="action-btns"><button class="btn-approve"><i data-lucide="check" style="width:14px;height:14px"></i> Setuju</button><button class="btn-reject"><i data-lucide="x" style="width:14px;height:14px"></i> Tolak</button><button class="btn-view"><i data-lucide="eye" style="width:14px;height:14px"></i></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

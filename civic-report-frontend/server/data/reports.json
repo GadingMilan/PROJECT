@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CR-1779636362842",
+    "title": "Pedestrian Bridge Damaged",
+    "category": "Infrastructure",
+    "description": "Step tiles are broken and handrails are loose on the pedestrian overpass.",
+    "location": "Main Street Crossing",
+    "latitude": -6.212,
+    "longitude": 106.825,
+    "image": "http://localhost:5000/uploads/reports/dummy.jpg",
+    "status": "Approved",
+    "citizenId": 6,
+    "citizenName": "Citizen Test",
+    "citizenAvatar": "",
+    "createdAt": "2026-05-24T15:26:02.842Z"
+  },
+  {
+    "id": "CR-1779637699885",
+    "title": "lobang di jalan jakarta",
+    "category": "Public Safety",
+    "description": "lobang nih pak gede banget gk bagus",
+    "location": "jakarta",
+    "latitude": -6.1757172321173215,
+    "longitude": 106.82669932127702,
+    "image": "http://localhost:5000/uploads/reports/report-1779637694775-457023619.png",
+    "status": "Approved",
+    "citizenId": 2,
+    "citizenName": "Admin1",
+    "citizenAvatar": "http://localhost:5000/uploads/avatars/avatar-1779637454078-680996213.png",
+    "createdAt": "2026-05-24T15:48:19.885Z"
+  }
+]

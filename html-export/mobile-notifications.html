@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=393">
+<title>CivicReport Mobile - Notifikasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; display: flex; justify-content: center; }
+  .phone { width: 393px; min-height: 852px; background: #f8fafc; overflow: hidden; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 12px; }
+  .header-label { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; }
+  .header-title { font-size: 24px; font-weight: 900; }
+  .mark-btn { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; padding: 8px 12px; gap: 4px; cursor: pointer; }
+  .mark-btn span { color: #475569; font-size: 11px; font-weight: 700; }
+  .list { padding: 0 20px 80px; }
+  .notif-card { display: flex; background: #fff; border-radius: 24px; padding: 16px; margin-bottom: 12px; border: 1px solid #e2e8f0; gap: 12px; }
+  .notif-card.unread { border-color: #cbd5e1; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+  .notif-card.message { border-color: #bfdbfe; }
+  .icon-wrap { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .icon-wrap.green { background: #f0fdf4; }
+  .icon-wrap.blue { background: #eff6ff; }
+  .icon-wrap.yellow { background: #fef9c3; }
+  .icon-wrap.red { background: #fef2f2; }
+  .notif-content { flex: 1; }
+  .notif-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .notif-title { font-size: 14px; font-weight: 800; color: #0f172a; flex: 1; margin-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .notif-time { font-size: 10px; color: #94a3b8; font-weight: 600; flex-shrink: 0; }
+  .notif-desc { font-size: 13px; color: #64748b; line-height: 1.4; font-weight: 500; }
+  .reply-badge { display: inline-block; align-self: flex-start; background: #eff6ff; border-radius: 6px; padding: 2px 8px; font-size: 10px; color: #2563eb; font-weight: 800; margin-top: 8px; }
+  .tab-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 393px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; padding: 8px 0 20px; }
+  .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: #94a3b8; text-decoration: none; }
+  .tab-item.active { color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <div><div class="header-label">Pemberitahuan</div><div class="header-title">Notifikasi</div></div>
+      <button class="mark-btn"><i data-lucide="check" style="width:16px;height:16px;color:#475569"></i><span>Tandai Dibaca</span></button>
+    </div>
+    <div class="list">
+      <div class="notif-card unread">
+        <div class="icon-wrap green"><i data-lucide="check-circle-2" style="width:24px;height:24px;color:#16a34a"></i></div>
+        <div class="notif-content">
+          <div class="notif-top"><span class="notif-title">Laporan Anda Telah Disetujui</span><span class="notif-time">2 jam lalu</span></div>
+          <div class="notif-desc">Laporan "Jalan Berlubang di Jl. Sudirman" telah disetujui oleh admin.</div>
+        </div>
+      </div>
+      <div class="notif-card unread message">
+        <div class="icon-wrap blue"><i data-lucide="message-square" style="width:24px;height:24px;color:#2563eb"></i></div>
+        <div class="notif-content">
+          <div class="notif-top"><span class="notif-title">Pesan dari Admin Kota</span><span class="notif-time">5 jam lalu</span></div>
+          <div class="notif-desc">Admin mengirim pesan terkait laporan lampu jalan mati.</div>
+          <div class="reply-badge">Klik untuk Membalas</div>
+        </div>
+      </div>
+      <div class="notif-card">
+        <div class="icon-wrap yellow"><i data-lucide="clock" style="width:24px;height:24px;color:#ca8a04"></i></div>
+        <div class="notif-content">
+          <div class="notif-top"><span class="notif-title">Laporan Sedang Ditinjau</span><span class="notif-time">1 hari lalu</span></div>
+          <div class="notif-desc">Laporan saluran air tersumbat sedang dalam proses peninjauan.</div>
+        </div>
+      </div>
+      <div class="notif-card">
+        <div class="icon-wrap red"><i data-lucide="alert-triangle" style="width:24px;height:24px;color:#ef4444"></i></div>
+        <div class="notif-content">
+          <div class="notif-top"><span class="notif-title">Peringatan Darurat: Banjir</span><span class="notif-time">3 hari lalu</span></div>
+          <div class="notif-desc">Peringatan banjir untuk area Kecamatan Menteng.</div>
+        </div>
+      </div>
+      <div class="notif-card">
+        <div class="icon-wrap green"><i data-lucide="check-circle-2" style="width:24px;height:24px;color:#16a34a"></i></div>
+        <div class="notif-content">
+          <div class="notif-top"><span class="notif-title">Laporan Selesai Diperbaiki</span><span class="notif-time">5 hari lalu</span></div>
+          <div class="notif-desc">Trotoar rusak di Jl. Gatot Subroto telah selesai diperbaiki.</div>
+        </div>
+      </div>
+      <div class="notif-card message">
+        <div class="icon-wrap blue"><i data-lucide="message-square" style="width:24px;height:24px;color:#2563eb"></i></div>
+        <div class="notif-content">
+          <div class="notif-top"><span class="notif-title">Pesan dari Dinas PU</span><span class="notif-time">1 minggu lalu</span></div>
+          <div class="notif-desc">Dinas PU membalas pertanyaan Anda tentang jadwal perbaikan.</div>
+          <div class="reply-badge">Klik untuk Membalas</div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <a href="mobile-home.html" class="tab-item"><i data-lucide="home" style="width:20px;height:20px"></i>Home</a>
+      <a href="mobile-my-reports.html" class="tab-item"><i data-lucide="file-text" style="width:20px;height:20px"></i>Reports</a>
+      <a href="#" class="tab-item active"><i data-lucide="bell" style="width:20px;height:20px"></i>Notifikasi</a>
+      <a href="mobile-profile.html" class="tab-item"><i data-lucide="user" style="width:20px;height:20px"></i>Profil</a>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

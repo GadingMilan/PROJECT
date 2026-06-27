@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=393">
+<title>CivicReport Mobile - Profil</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; display: flex; justify-content: center; }
+  .phone { width: 393px; min-height: 852px; background: #f8fafc; overflow: hidden; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 12px; }
+  .header-label { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; }
+  .header-title { font-size: 24px; font-weight: 900; }
+  .logout-btn { width: 44px; height: 44px; border-radius: 14px; background: #fef2f2; border: 1px solid #fee2e2; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .scroll { padding: 0 20px 80px; }
+  .avatar-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 28px; }
+  .avatar-wrap { position: relative; width: 100px; height: 100px; }
+  .avatar { width: 100px; height: 100px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; text-transform: uppercase; border: 3px solid #fff; }
+  .camera-btn { position: absolute; bottom: 0; right: 0; width: 32px; height: 32px; border-radius: 16px; background: #0f172a; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
+  .role-badge { font-size: 10px; font-weight: 800; background: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 8px; text-transform: uppercase; margin-top: 12px; }
+  .form-card { background: #fff; border-radius: 24px; padding: 20px; border: 1px solid #e2e8f0; }
+  .label { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px; }
+  .input-wrap { display: flex; align-items: center; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0 14px; height: 48px; background: #f8fafc; margin-bottom: 16px; }
+  .input-wrap.disabled { background: #f1f5f9; }
+  .input-wrap i { margin-right: 10px; flex-shrink: 0; }
+  .input-wrap input { flex: 1; border: none; outline: none; background: transparent; font-size: 14px; font-weight: 500; color: #0f172a; font-family: 'Inter', sans-serif; }
+  .input-wrap input:disabled { color: #64748b; }
+  .save-btn { width: 100%; height: 48px; border-radius: 14px; background: #0f172a; color: #fff; border: none; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; box-shadow: 0 4px 12px rgba(15,23,42,0.1); }
+  .tab-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 393px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; padding: 8px 0 20px; }
+  .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: #94a3b8; text-decoration: none; }
+  .tab-item.active { color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <div><div class="header-label">Pengaturan Akun</div><div class="header-title">Profil Saya</div></div>
+      <div class="logout-btn"><i data-lucide="log-out" style="width:18px;height:18px;color:#ef4444"></i></div>
+    </div>
+    <div class="scroll">
+      <div class="avatar-section">
+        <div class="avatar-wrap">
+          <div class="avatar">B</div>
+          <div class="camera-btn"><i data-lucide="camera" style="width:16px;height:16px;color:#fff"></i></div>
+        </div>
+        <div class="role-badge">Warga Resmi</div>
+      </div>
+      <div class="form-card">
+        <div class="label">Nama Lengkap</div>
+        <div class="input-wrap"><i data-lucide="user" style="width:18px;height:18px;color:#94a3b8"></i><input type="text" value="Budi Santoso"></div>
+        <div class="label">Alamat Email</div>
+        <div class="input-wrap disabled"><i data-lucide="mail" style="width:18px;height:18px;color:#94a3b8"></i><input type="email" value="budi@contoh.com" disabled></div>
+        <div class="label">Nomor Telepon</div>
+        <div class="input-wrap"><i data-lucide="phone" style="width:18px;height:18px;color:#94a3b8"></i><input type="text" value="081234567890"></div>
+        <div class="label">Alamat Rumah</div>
+        <div class="input-wrap"><i data-lucide="map-pin" style="width:18px;height:18px;color:#94a3b8"></i><input type="text" value="Jl. Merdeka No. 10, Jakarta"></div>
+        <button class="save-btn"><i data-lucide="save" style="width:18px;height:18px"></i> Simpan Profil</button>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <a href="mobile-home.html" class="tab-item"><i data-lucide="home" style="width:20px;height:20px"></i>Home</a>
+      <a href="mobile-my-reports.html" class="tab-item"><i data-lucide="file-text" style="width:20px;height:20px"></i>Reports</a>
+      <a href="mobile-notifications.html" class="tab-item"><i data-lucide="bell" style="width:20px;height:20px"></i>Notifikasi</a>
+      <a href="#" class="tab-item active"><i data-lucide="user" style="width:20px;height:20px"></i>Profil</a>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

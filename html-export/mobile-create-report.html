@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=393">
+<title>CivicReport Mobile - Buat Laporan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #fff; color: #0f172a; display: flex; justify-content: center; }
+  .phone { width: 393px; min-height: 852px; background: #fff; overflow: hidden; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #f1f5f9; }
+  .modal-title { font-size: 18px; font-weight: 900; }
+  .close-btn { width: 40px; height: 40px; border-radius: 12px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+  .form { padding: 20px; padding-bottom: 40px; }
+  .label { font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 8px; }
+  .form-input { width: 100%; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0 16px; height: 48px; font-size: 14px; color: #0f172a; background: #f8fafc; margin-bottom: 20px; font-family: 'Inter', sans-serif; }
+  .textarea { height: 100px; padding-top: 12px; resize: none; }
+  .category-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip { padding: 8px 12px; border-radius: 10px; background: #f1f5f9; font-size: 12px; font-weight: 600; color: #475569; border: none; cursor: pointer; }
+  .chip.active { background: #0f172a; color: #fff; }
+  .location-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .location-row .form-input { flex: 1; margin-bottom: 0; }
+  .gps-btn { width: 48px; height: 48px; border-radius: 14px; border: 1px solid #e2e8f0; background: #f1f5f9; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .image-box { border: 1px solid #e2e8f0; border-radius: 20px; padding: 16px; background: #f8fafc; margin-bottom: 24px; }
+  .image-placeholder { height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border-radius: 16px; border: 1px dashed #cbd5e1; }
+  .image-placeholder span { font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 8px; }
+  .image-btns { display: flex; gap: 12px; margin-top: 12px; }
+  .img-btn { flex: 1; height: 44px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; color: #0f172a; cursor: pointer; }
+  .submit-btn { width: 100%; height: 52px; border-radius: 14px; background: #0f172a; color: #fff; border: none; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="modal-header">
+      <div class="modal-title">Buat Laporan Baru</div>
+      <button class="close-btn"><i data-lucide="x" style="width:22px;height:22px;color:#0f172a"></i></button>
+    </div>
+    <div class="form">
+      <div class="label">Judul Laporan</div>
+      <input class="form-input" type="text" placeholder="Contoh: Lampu jalan mati di Jalan Sudirman">
+
+      <div class="label">Kategori</div>
+      <div class="category-row">
+        <button class="chip active">Infrastruktur</button>
+        <button class="chip">Keamanan</button>
+        <button class="chip">Sanitasi</button>
+        <button class="chip">Transportasi</button>
+        <button class="chip">Utilitas</button>
+        <button class="chip">Darurat</button>
+        <button class="chip">Mendesak</button>
+      </div>
+
+      <div class="label">Deskripsi Kerusakan</div>
+      <textarea class="form-input textarea" placeholder="Ceritakan kendala infrastruktur secara detail..."></textarea>
+
+      <div class="label">Lokasi / Alamat</div>
+      <div class="location-row">
+        <input class="form-input" type="text" placeholder="Alamat atau patokan lokasi...">
+        <button class="gps-btn"><i data-lucide="map-pin" style="width:20px;height:20px;color:#0f172a"></i></button>
+      </div>
+
+      <div class="label">Foto Bukti</div>
+      <div class="image-box">
+        <div class="image-placeholder">
+          <i data-lucide="image" style="width:36px;height:36px;color:#94a3b8"></i>
+          <span>Belum ada foto terpilih</span>
+        </div>
+        <div class="image-btns">
+          <button class="img-btn"><i data-lucide="camera" style="width:16px;height:16px;color:#0f172a"></i> Kamera</button>
+          <button class="img-btn"><i data-lucide="image" style="width:16px;height:16px;color:#0f172a"></i> Galeri</button>
+        </div>
+      </div>
+
+      <button class="submit-btn">Ajukan Pengaduan</button>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

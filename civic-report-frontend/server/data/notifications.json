@@ -1,0 +1,47 @@
+[
+  {
+    "id": "notif-1779637723506",
+    "title": "Report Approved",
+    "description": "Laporan Anda 'lobang di jalan jakarta' telah disetujui oleh admin dan masuk ke sistem monitoring.",
+    "time": "Just now",
+    "type": "success",
+    "userId": 2,
+    "read": false
+  },
+  {
+    "id": "notif-1779636362851",
+    "title": "Report Approved",
+    "description": "Laporan Anda 'Pedestrian Bridge Damaged' telah disetujui oleh admin dan masuk ke sistem monitoring.",
+    "time": "Just now",
+    "type": "success",
+    "userId": 6,
+    "read": false
+  },
+  {
+    "id": "notif-2026-0001",
+    "title": "Report Successfully Resolved",
+    "description": "Your infrastructure report regarding Elm Street potholes has been completed by the municipal maintenance team.",
+    "time": "2 hours ago",
+    "type": "success",
+    "userId": 3,
+    "read": false
+  },
+  {
+    "id": "notif-2026-0002",
+    "title": "New Admin Response",
+    "description": "A city administrator added additional comments and requested more supporting evidence.",
+    "time": "5 hours ago",
+    "type": "message",
+    "userId": 3,
+    "read": false
+  },
+  {
+    "id": "notif-2026-0003",
+    "title": "Report Under Review",
+    "description": "Your sanitation complaint is currently being reviewed by the environmental department.",
+    "time": "1 day ago",
+    "type": "review",
+    "userId": 3,
+    "read": false
+  }
+]

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>CivicReport - Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+  .page { display: flex; min-height: 100vh; position: relative; overflow: hidden; }
+  .blur1 { position: absolute; left: -120px; top: -120px; width: 300px; height: 300px; border-radius: 50%; background: rgba(203,213,225,0.3); filter: blur(60px); }
+  .blur2 { position: absolute; bottom: -120px; right: -120px; width: 300px; height: 300px; border-radius: 50%; background: rgba(148,163,184,0.2); filter: blur(60px); }
+  .left { flex: 1; background: #0f172a; color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .left .logo { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; }
+  .left .content { max-width: 560px; }
+  .left .badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); padding: 8px 16px; margin-bottom: 24px; }
+  .left .badge span { font-size: 14px; color: #e2e8f0; }
+  .left h2 { font-size: 60px; font-weight: 900; line-height: 1.1; letter-spacing: -2px; }
+  .left p.desc { margin-top: 32px; font-size: 18px; line-height: 2; color: #cbd5e1; }
+  .testimonial { border-radius: 32px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); padding: 32px; backdrop-filter: blur(24px); }
+  .testimonial p { font-size: 14px; line-height: 1.75; color: #cbd5e1; }
+  .testimonial h4 { margin-top: 24px; font-weight: 600; color: #fff; }
+  .testimonial .role { font-size: 14px; color: #94a3b8; }
+  .right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 64px 24px; position: relative; z-index: 1; }
+  .form-wrapper { width: 100%; max-width: 520px; }
+  .form-header { text-align: center; margin-bottom: 40px; }
+  .icon-box { width: 80px; height: 80px; border-radius: 24px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 20px 40px rgba(15,23,42,0.2); }
+  .form-header h1 { margin-top: 32px; font-size: 48px; font-weight: 900; letter-spacing: -1px; }
+  .form-header p { margin-top: 16px; font-size: 18px; line-height: 2; color: #64748b; }
+  .form-card { border-radius: 36px; border: 1px solid #e2e8f0; background: #fff; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .field label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #334155; }
+  .input-group { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; padding: 0 20px; height: 56px; }
+  .input-group:focus-within { border-color: #0f172a; }
+  .input-group input { flex: 1; border: none; outline: none; background: transparent; font-size: 15px; font-family: 'Inter', sans-serif; }
+  .field + .field { margin-top: 24px; }
+  .terms { margin-top: 24px; display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #475569; }
+  .terms input { margin-top: 4px; cursor: pointer; }
+  .btn-submit { margin-top: 32px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: #0f172a; padding: 16px; font-weight: 600; color: #fff; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 20px 40px rgba(15,23,42,0.2); }
+  .form-footer { margin-top: 32px; text-align: center; font-size: 14px; color: #64748b; }
+  .form-footer a { font-weight: 600; color: #0f172a; text-decoration: none; }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="blur1"></div>
+    <div class="blur2"></div>
+    <section class="left">
+      <div><h1 class="logo">CivicReport</h1></div>
+      <div class="content">
+        <div class="badge">
+          <i data-lucide="badge-check" style="width:18px;height:18px;color:#4ade80"></i>
+          <span>Pendaftaran Warga Terverifikasi</span>
+        </div>
+        <h2>Membangun komunitas yang lebih pintar bersama-sama.</h2>
+        <p class="desc">Daftarkan akun warga Anda dan berkontribusi pada pemantauan infrastruktur publik yang transparan.</p>
+      </div>
+      <div class="testimonial">
+        <p>"Ribuan warga aktif menggunakan CivicReport untuk memperbaiki infrastruktur kota dan layanan publik."</p>
+        <h4>Michael Carter</h4>
+        <p class="role">Manajer Operasional Komunitas</p>
+      </div>
+    </section>
+    <section class="right">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <div class="icon-box"><i data-lucide="user" style="width:36px;height:36px"></i></div>
+          <h1>Buat Akun</h1>
+          <p>Bergabunglah dengan platform keterlibatan warga modern hari ini.</p>
+        </div>
+        <form class="form-card">
+          <div class="field">
+            <label>Nama Lengkap</label>
+            <div class="input-group">
+              <i data-lucide="user" style="width:20px;height:20px;color:#94a3b8"></i>
+              <input type="text" placeholder="Budi Santoso">
+            </div>
+          </div>
+          <div class="field">
+            <label>Alamat Email</label>
+            <div class="input-group">
+              <i data-lucide="mail" style="width:20px;height:20px;color:#94a3b8"></i>
+              <input type="email" placeholder="anda@contoh.com">
+            </div>
+          </div>
+          <div class="field">
+            <label>NIK (Nomor Induk Kependudukan)</label>
+            <div class="input-group">
+              <i data-lucide="badge-check" style="width:20px;height:20px;color:#94a3b8"></i>
+              <input type="text" placeholder="16 digit nomor NIK">
+            </div>
+          </div>
+          <div class="field">
+            <label>Kata Sandi</label>
+            <div class="input-group">
+              <i data-lucide="lock-keyhole" style="width:20px;height:20px;color:#94a3b8"></i>
+              <input type="password" placeholder="••••••••">
+            </div>
+          </div>
+          <div class="terms">
+            <input type="checkbox">
+            <p>Saya menyetujui kebijakan privasi platform dan peraturan pelaporan warga.</p>
+          </div>
+          <button class="btn-submit">Buat Akun <i data-lucide="arrow-right" style="width:18px;height:18px"></i></button>
+          <p class="form-footer">Sudah punya akun? <a href="web-login.html">Masuk</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

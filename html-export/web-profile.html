@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>CivicReport - Profil</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+  .navbar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #e2e8f0; background: rgba(255,255,255,0.8); backdrop-filter: blur(24px); }
+  .navbar-inner { max-width: 1700px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; }
+  .logo { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; color: #0f172a; text-decoration: none; }
+  .nav-menu { display: flex; align-items: center; gap: 6px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; border-radius: 16px; padding: 10px 16px; font-size: 12px; font-weight: 600; color: #475569; text-decoration: none; }
+  .nav-item.active { background: #0f172a; color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .search-box { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 10px 16px; }
+  .search-box input { width: 180px; background: transparent; border: none; outline: none; font-size: 12px; }
+  .profile-btn { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #0f172a; background: #0f172a; padding: 8px 12px; text-decoration: none; color: #fff; }
+  .profile-avatar { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .profile-name { font-size: 12px; font-weight: 700; }
+  .content { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+  .form-card { border-radius: 32px; border: 1px solid #e2e8f0; background: #fff; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .form-header { display: flex; align-items: center; justify-content: space-between; }
+  .form-header h2 { font-size: 30px; font-weight: 900; }
+  .form-header p { margin-top: 8px; color: #64748b; }
+  .btn-save { border-radius: 16px; background: #0f172a; padding: 12px 24px; font-weight: 600; color: #fff; border: none; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+  .form-grid { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #334155; }
+  .input-group { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; padding: 0 20px; height: 56px; }
+  .input-group.disabled { background: #f1f5f9; }
+  .input-group input { flex: 1; border: none; outline: none; background: transparent; font-size: 15px; font-family: 'Inter', sans-serif; color: #0f172a; }
+  .input-group input:disabled { color: #64748b; }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">CivicReport</a>
+      <div class="nav-menu">
+        <a href="web-user-dashboard.html" class="nav-item"><i data-lucide="layout-dashboard" style="width:15px;height:15px"></i> Dashboard</a>
+        <a href="web-my-reports.html" class="nav-item"><i data-lucide="file-text" style="width:15px;height:15px"></i> My Reports</a>
+        <a href="#" class="nav-item"><i data-lucide="map" style="width:15px;height:15px"></i> Maps</a>
+        <a href="web-notifications.html" class="nav-item"><i data-lucide="bell" style="width:15px;height:15px"></i> Notifications</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-box"><i data-lucide="search" style="width:15px;height:15px;color:#94a3b8"></i><input type="text" placeholder="Search approved reports..."></div>
+        <a href="#" class="profile-btn"><div class="profile-avatar">B</div><div class="profile-name">Budi Santoso</div></a>
+      </div>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="form-card">
+      <div class="form-header">
+        <div><h2>Informasi Pribadi</h2><p>Perbarui detail akun warga Anda.</p></div>
+        <button class="btn-save">Simpan Perubahan</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nama Lengkap</label>
+          <div class="input-group"><i data-lucide="user" style="width:20px;height:20px;color:#94a3b8"></i><input type="text" value="Budi Santoso"></div>
+        </div>
+        <div class="field">
+          <label>Alamat Email</label>
+          <div class="input-group disabled"><i data-lucide="mail" style="width:20px;height:20px;color:#94a3b8"></i><input type="email" value="budi@contoh.com" disabled></div>
+        </div>
+        <div class="field">
+          <label>Nomor Telepon</label>
+          <div class="input-group"><i data-lucide="phone" style="width:20px;height:20px;color:#94a3b8"></i><input type="text" value="081234567890"></div>
+        </div>
+        <div class="field">
+          <label>Alamat</label>
+          <div class="input-group"><i data-lucide="map-pinned" style="width:20px;height:20px;color:#94a3b8"></i><input type="text" value="Jl. Merdeka No. 10, Jakarta"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

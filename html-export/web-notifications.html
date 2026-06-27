@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>CivicReport - Notifikasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+  .navbar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #e2e8f0; background: rgba(255,255,255,0.8); backdrop-filter: blur(24px); }
+  .navbar-inner { max-width: 1700px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; }
+  .logo { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; color: #0f172a; text-decoration: none; }
+  .nav-menu { display: flex; align-items: center; gap: 6px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; border-radius: 16px; padding: 10px 16px; font-size: 12px; font-weight: 600; color: #475569; text-decoration: none; }
+  .nav-item.active { background: #0f172a; color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .search-box { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 10px 16px; }
+  .search-box input { width: 180px; background: transparent; border: none; outline: none; font-size: 12px; }
+  .profile-btn { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 8px 12px; text-decoration: none; }
+  .profile-avatar { width: 30px; height: 30px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .profile-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+  .content { max-width: 1152px; margin: 0 auto; padding: 40px 24px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .page-header .label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 3.2px; color: #94a3b8; }
+  .page-header h1 { margin-top: 16px; font-size: 48px; font-weight: 900; letter-spacing: -1px; }
+  .page-header p { margin-top: 16px; max-width: 768px; font-size: 18px; line-height: 2; color: #64748b; }
+  .btn-outline { border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 16px 24px; font-weight: 500; color: #334155; font-size: 14px; cursor: pointer; }
+  .stats-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .stat-card { border-radius: 32px; border: 1px solid #e2e8f0; background: #fff; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); transition: all 0.3s; }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .stat-card .top { display: flex; align-items: center; justify-content: space-between; }
+  .stat-card .label { font-size: 14px; color: #64748b; }
+  .stat-card h2 { margin-top: 16px; font-size: 48px; font-weight: 900; }
+  .stat-icon { padding: 16px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+  .stat-icon.blue { background: #dbeafe; color: #1d4ed8; }
+  .stat-icon.green { background: #dcfce7; color: #15803d; }
+  .stat-icon.yellow { background: #fef9c3; color: #a16207; }
+  .notif-list { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .notif-card { border-radius: 32px; border: 1px solid #e2e8f0; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); background: #fff; transition: all 0.3s; }
+  .notif-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .notif-row { display: flex; align-items: flex-start; gap: 20px; }
+  .notif-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .notif-icon.green { background: #dcfce7; color: #15803d; }
+  .notif-icon.blue { background: #dbeafe; color: #1d4ed8; }
+  .notif-icon.yellow { background: #fef9c3; color: #a16207; }
+  .notif-icon.red { background: #fee2e2; color: #dc2626; }
+  .notif-content { flex: 1; }
+  .notif-top { display: flex; align-items: center; justify-content: space-between; }
+  .notif-top h2 { font-size: 24px; font-weight: 900; display: flex; align-items: center; gap: 12px; }
+  .notif-top .time { font-size: 14px; font-weight: 500; color: #94a3b8; }
+  .notif-content p { margin-top: 16px; max-width: 768px; line-height: 2; color: #64748b; font-weight: 400; }
+  .reply-badge { display: inline-block; font-size: 12px; background: #eef2ff; color: #4f46e5; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">CivicReport</a>
+      <div class="nav-menu">
+        <a href="web-user-dashboard.html" class="nav-item"><i data-lucide="layout-dashboard" style="width:15px;height:15px"></i> Dashboard</a>
+        <a href="web-my-reports.html" class="nav-item"><i data-lucide="file-text" style="width:15px;height:15px"></i> My Reports</a>
+        <a href="#" class="nav-item"><i data-lucide="map" style="width:15px;height:15px"></i> Maps</a>
+        <a href="#" class="nav-item active"><i data-lucide="bell" style="width:15px;height:15px"></i> Notifications</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-box"><i data-lucide="search" style="width:15px;height:15px;color:#94a3b8"></i><input type="text" placeholder="Search approved reports..."></div>
+        <a href="web-profile.html" class="profile-btn"><div class="profile-avatar">B</div><div class="profile-name">Budi Santoso</div></a>
+      </div>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="page-header">
+      <div>
+        <p class="label">Pusat Aktivitas</p>
+        <h1>Notifikasi</h1>
+        <p>Tetap dapatkan informasi tentang laporan sipil, pembaruan kotamadya, dan pengumuman infrastruktur penting.</p>
+      </div>
+      <button class="btn-outline">Tandai semua telah dibaca</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="top"><div><p class="label">Total Notifikasi</p><h2>8</h2></div><div class="stat-icon blue"><i data-lucide="bell-ring" style="width:28px;height:28px"></i></div></div></div>
+      <div class="stat-card"><div class="top"><div><p class="label">Laporan Selesai</p><h2>12</h2></div><div class="stat-icon green"><i data-lucide="check-circle-2" style="width:28px;height:28px"></i></div></div></div>
+      <div class="stat-card"><div class="top"><div><p class="label">Menunggu Peninjauan</p><h2>2</h2></div><div class="stat-icon yellow"><i data-lucide="clock-3" style="width:28px;height:28px"></i></div></div></div>
+    </div>
+    <div class="notif-list">
+      <div class="notif-card">
+        <div class="notif-row">
+          <div class="notif-icon green"><i data-lucide="check-circle-2" style="width:28px;height:28px"></i></div>
+          <div class="notif-content">
+            <div class="notif-top"><h2>Laporan Anda Telah Disetujui</h2><span class="time">2 jam lalu</span></div>
+            <p>Laporan "Jalan Berlubang di Jl. Sudirman" telah disetujui oleh admin dan sedang dalam proses penanganan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="notif-card">
+        <div class="notif-row">
+          <div class="notif-icon blue"><i data-lucide="message-square-more" style="width:28px;height:28px"></i></div>
+          <div class="notif-content">
+            <div class="notif-top"><h2>Pesan dari Admin Kota <span class="reply-badge">Klik untuk Membalas</span></h2><span class="time">5 jam lalu</span></div>
+            <p>Admin kota mengirimkan pesan terkait laporan Anda tentang lampu jalan mati di Perumahan Griya.</p>
+          </div>
+        </div>
+      </div>
+      <div class="notif-card">
+        <div class="notif-row">
+          <div class="notif-icon yellow"><i data-lucide="clock-3" style="width:28px;height:28px"></i></div>
+          <div class="notif-content">
+            <div class="notif-top"><h2>Laporan Sedang Ditinjau</h2><span class="time">1 hari lalu</span></div>
+            <p>Laporan "Saluran Air Tersumbat di Kelurahan Cempaka" sedang dalam proses peninjauan oleh dinas terkait.</p>
+          </div>
+        </div>
+      </div>
+      <div class="notif-card" style="opacity:0.8">
+        <div class="notif-row">
+          <div class="notif-icon red"><i data-lucide="alert-triangle" style="width:28px;height:28px"></i></div>
+          <div class="notif-content">
+            <div class="notif-top"><h2>Peringatan Darurat: Banjir</h2><span class="time">3 hari lalu</span></div>
+            <p>Peringatan banjir diterbitkan untuk area Kecamatan Menteng. Mohon berhati-hati dan laporkan kondisi terbaru.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>CivicReport - Laporan Saya</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+  .navbar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #e2e8f0; background: rgba(255,255,255,0.8); backdrop-filter: blur(24px); }
+  .navbar-inner { max-width: 1700px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; }
+  .logo { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; color: #0f172a; text-decoration: none; }
+  .nav-menu { display: flex; align-items: center; gap: 6px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; border-radius: 16px; padding: 10px 16px; font-size: 12px; font-weight: 600; color: #475569; text-decoration: none; }
+  .nav-item.active { background: #0f172a; color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .search-box { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 10px 16px; }
+  .search-box input { width: 180px; background: transparent; border: none; outline: none; font-size: 12px; }
+  .profile-btn { display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 8px 12px; text-decoration: none; }
+  .profile-avatar { width: 30px; height: 30px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .profile-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+  .content { max-width: 1280px; margin: 0 auto; padding: 40px 24px 40px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .page-header .label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 3.2px; color: #94a3b8; }
+  .page-header h1 { margin-top: 16px; font-size: 48px; font-weight: 900; letter-spacing: -1px; }
+  .page-header p { margin-top: 16px; max-width: 768px; font-size: 18px; line-height: 2; color: #64748b; }
+  .btn-new { display: flex; align-items: center; gap: 8px; border-radius: 16px; background: #0f172a; padding: 16px 28px; font-weight: 600; color: #fff; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 20px 40px rgba(15,23,42,0.2); }
+  .search-bar { margin-top: 40px; display: flex; align-items: center; gap: 12px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .search-bar input { flex: 1; border: none; outline: none; background: transparent; font-size: 16px; font-family: 'Inter', sans-serif; }
+  .reports-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .report-card { overflow: hidden; border-radius: 36px; border: 1px solid #e2e8f0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.03); transition: all 0.3s; }
+  .report-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .report-img { height: 250px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; position: relative; }
+  .status-float { position: absolute; right: 20px; top: 20px; border-radius: 9999px; background: #fff; padding: 8px 16px; font-size: 14px; font-weight: 600; color: #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .report-body { padding: 28px; }
+  .report-user { display: flex; align-items: center; gap: 16px; }
+  .user-avatar { width: 56px; height: 56px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+  .user-info h3 { font-weight: 700; }
+  .user-info p { font-size: 14px; color: #64748b; }
+  .report-body h2 { margin-top: 24px; font-size: 30px; font-weight: 900; line-height: 1.2; }
+  .report-body .desc { margin-top: 16px; line-height: 2; color: #64748b; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .report-meta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 14px; color: #64748b; }
+  .meta-item { display: flex; align-items: center; gap: 8px; }
+  .report-footer { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; }
+  .report-footer p { font-size: 14px; font-weight: 500; color: #94a3b8; }
+  .btn-detail { display: flex; align-items: center; gap: 8px; border-radius: 16px; background: #0f172a; padding: 12px 20px; font-weight: 600; color: #fff; border: none; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">CivicReport</a>
+      <div class="nav-menu">
+        <a href="web-user-dashboard.html" class="nav-item"><i data-lucide="layout-dashboard" style="width:15px;height:15px"></i> Dashboard</a>
+        <a href="#" class="nav-item active"><i data-lucide="file-text" style="width:15px;height:15px"></i> My Reports</a>
+        <a href="#" class="nav-item"><i data-lucide="map" style="width:15px;height:15px"></i> Maps</a>
+        <a href="web-notifications.html" class="nav-item"><i data-lucide="bell" style="width:15px;height:15px"></i> Notifications</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-box"><i data-lucide="search" style="width:15px;height:15px;color:#94a3b8"></i><input type="text" placeholder="Search approved reports..."></div>
+        <a href="web-profile.html" class="profile-btn"><div class="profile-avatar">B</div><div class="profile-name">Budi Santoso</div></a>
+      </div>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="page-header">
+      <div>
+        <p class="label">Laporan Pribadi</p>
+        <h1>Laporan Saya</h1>
+        <p>Cari dan kelola laporan yang telah Anda ajukan ke platform kotamadya.</p>
+      </div>
+      <button class="btn-new"><i data-lucide="plus" style="width:20px;height:20px"></i> Buat Laporan Baru</button>
+    </div>
+    <div class="search-bar">
+      <i data-lucide="search" style="width:22px;height:22px;color:#94a3b8"></i>
+      <input type="text" placeholder="Cari laporan Anda...">
+    </div>
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:48px;height:48px"></i><div class="status-float">Disetujui</div></div>
+        <div class="report-body">
+          <div class="report-user"><div class="user-avatar">B</div><div class="user-info"><h3>Budi Santoso</h3><p>Infrastruktur</p></div></div>
+          <h2>Jalan Berlubang di Jl. Sudirman</h2>
+          <p class="desc">Jalan berlubang besar di depan kantor pos yang sudah berlangsung selama 2 minggu dan membahayakan pengendara motor.</p>
+          <div class="report-meta">
+            <div class="meta-item"><i data-lucide="map-pinned" style="width:16px;height:16px"></i> Jl. Sudirman No. 45</div>
+            <div class="meta-item"><i data-lucide="clock-3" style="width:16px;height:16px"></i> 06/08/2026</div>
+          </div>
+          <div class="report-footer"><p>#RPT-001</p><button class="btn-detail"><i data-lucide="eye" style="width:18px;height:18px"></i> Lihat Detail</button></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:48px;height:48px"></i><div class="status-float">Tertunda</div></div>
+        <div class="report-body">
+          <div class="report-user"><div class="user-avatar">B</div><div class="user-info"><h3>Budi Santoso</h3><p>Keamanan Publik</p></div></div>
+          <h2>Lampu Jalan Mati di Perumahan Griya</h2>
+          <p class="desc">Lampu jalan di area perumahan Griya Indah sudah mati selama 1 minggu, menyebabkan area gelap.</p>
+          <div class="report-meta">
+            <div class="meta-item"><i data-lucide="map-pinned" style="width:16px;height:16px"></i> Perumahan Griya Indah</div>
+            <div class="meta-item"><i data-lucide="clock-3" style="width:16px;height:16px"></i> 05/08/2026</div>
+          </div>
+          <div class="report-footer"><p>#RPT-002</p><button class="btn-detail"><i data-lucide="eye" style="width:18px;height:18px"></i> Lihat Detail</button></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:48px;height:48px"></i><div class="status-float">Ditolak</div></div>
+        <div class="report-body">
+          <div class="report-user"><div class="user-avatar">B</div><div class="user-info"><h3>Budi Santoso</h3><p>Sanitasi</p></div></div>
+          <h2>Sampah Menumpuk di Pasar Lama</h2>
+          <p class="desc">Tumpukan sampah sudah menggunung di area pasar lama dan menimbulkan bau tidak sedap bagi warga sekitar.</p>
+          <div class="report-meta">
+            <div class="meta-item"><i data-lucide="map-pinned" style="width:16px;height:16px"></i> Pasar Lama, Blok A</div>
+            <div class="meta-item"><i data-lucide="clock-3" style="width:16px;height:16px"></i> 04/08/2026</div>
+          </div>
+          <div class="report-footer"><p>#RPT-003</p><button class="btn-detail"><i data-lucide="eye" style="width:18px;height:18px"></i> Lihat Detail</button></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-img"><i data-lucide="map-pinned" style="width:48px;height:48px"></i><div class="status-float">Disetujui</div></div>
+        <div class="report-body">
+          <div class="report-user"><div class="user-avatar">B</div><div class="user-info"><h3>Budi Santoso</h3><p>Transportasi</p></div></div>
+          <h2>Trotoar Rusak di Jl. Gatot Subroto</h2>
+          <p class="desc">Trotoar pejalan kaki retak dan berlubang yang membahayakan warga lanjut usia dan penyandang disabilitas.</p>
+          <div class="report-meta">
+            <div class="meta-item"><i data-lucide="map-pinned" style="width:16px;height:16px"></i> Jl. Gatot Subroto KM 5</div>
+            <div class="meta-item"><i data-lucide="clock-3" style="width:16px;height:16px"></i> 01/08/2026</div>
+          </div>
+          <div class="report-footer"><p>#RPT-004</p><button class="btn-detail"><i data-lucide="eye" style="width:18px;height:18px"></i> Lihat Detail</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

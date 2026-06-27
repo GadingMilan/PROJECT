@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicReport - HTML Export Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0f172a; color: #fff; min-height: 100vh; padding: 80px 24px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .logo { font-size: 36px; font-weight: 900; letter-spacing: -1px; text-align: center; }
+  .subtitle { text-align: center; font-size: 16px; color: #94a3b8; margin-top: 8px; font-weight: 500; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); padding: 6px 14px; font-size: 12px; color: #cbd5e1; font-weight: 600; margin: 24px auto 0; }
+  .badge-wrap { text-align: center; }
+  .section { margin-top: 56px; }
+  .section-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 4px; color: #64748b; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { display: flex; align-items: center; gap: 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); padding: 20px; text-decoration: none; color: #fff; transition: all 0.3s; }
+  .card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .card-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+  .card-icon.web { background: rgba(59,130,246,0.2); color: #60a5fa; }
+  .card-icon.mobile { background: rgba(34,197,94,0.2); color: #4ade80; }
+  .card-icon.admin { background: rgba(249,115,22,0.2); color: #fb923c; }
+  .card h3 { font-size: 15px; font-weight: 700; }
+  .card p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .footer { margin-top: 80px; text-align: center; font-size: 13px; color: #475569; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">CivicReport</div>
+    <div class="subtitle">HTML Export untuk Figma Design</div>
+    <div class="badge-wrap"><div class="badge">📦 16 Halaman • Web + Mobile</div></div>
+
+    <div class="section">
+      <div class="section-title">🌐 Web — Halaman Publik</div>
+      <div class="grid">
+        <a href="web-landing.html" class="card">
+          <div class="card-icon web">🏠</div>
+          <div><h3>Landing Page</h3><p>Halaman utama publik</p></div>
+        </a>
+        <a href="web-login.html" class="card">
+          <div class="card-icon web">🔑</div>
+          <div><h3>Login</h3><p>Halaman masuk akun</p></div>
+        </a>
+        <a href="web-register.html" class="card">
+          <div class="card-icon web">📝</div>
+          <div><h3>Register</h3><p>Halaman daftar akun warga</p></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌐 Web — Panel Warga (User)</div>
+      <div class="grid">
+        <a href="web-user-dashboard.html" class="card">
+          <div class="card-icon web">📊</div>
+          <div><h3>Dashboard</h3><p>Ringkasan statistik & laporan</p></div>
+        </a>
+        <a href="web-my-reports.html" class="card">
+          <div class="card-icon web">📋</div>
+          <div><h3>Laporan Saya</h3><p>Daftar semua laporan user</p></div>
+        </a>
+        <a href="web-notifications.html" class="card">
+          <div class="card-icon web">🔔</div>
+          <div><h3>Notifikasi</h3><p>Pusat pemberitahuan</p></div>
+        </a>
+        <a href="web-profile.html" class="card">
+          <div class="card-icon web">👤</div>
+          <div><h3>Profil</h3><p>Pengaturan akun pribadi</p></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌐 Web — Panel Admin</div>
+      <div class="grid">
+        <a href="web-admin-dashboard.html" class="card">
+          <div class="card-icon admin">🛡️</div>
+          <div><h3>Admin Dashboard</h3><p>Dasbor administrasi</p></div>
+        </a>
+        <a href="web-admin-request-reports.html" class="card">
+          <div class="card-icon admin">📑</div>
+          <div><h3>Moderasi Laporan</h3><p>Tabel moderasi pengajuan</p></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📱 Mobile — Screens</div>
+      <div class="grid">
+        <a href="mobile-login.html" class="card">
+          <div class="card-icon mobile">🔑</div>
+          <div><h3>Login</h3><p>Layar masuk mobile</p></div>
+        </a>
+        <a href="mobile-register.html" class="card">
+          <div class="card-icon mobile">📝</div>
+          <div><h3>Register</h3><p>Layar daftar akun</p></div>
+        </a>
+        <a href="mobile-home.html" class="card">
+          <div class="card-icon mobile">🏠</div>
+          <div><h3>Home</h3><p>Dashboard utama mobile</p></div>
+        </a>
+        <a href="mobile-my-reports.html" class="card">
+          <div class="card-icon mobile">📋</div>
+          <div><h3>Laporan Saya</h3><p>Daftar laporan mobile</p></div>
+        </a>
+        <a href="mobile-create-report.html" class="card">
+          <div class="card-icon mobile">➕</div>
+          <div><h3>Buat Laporan</h3><p>Form pembuatan laporan baru</p></div>
+        </a>
+        <a href="mobile-notifications.html" class="card">
+          <div class="card-icon mobile">🔔</div>
+          <div><h3>Notifikasi</h3><p>Pemberitahuan mobile</p></div>
+        </a>
+        <a href="mobile-profile.html" class="card">
+          <div class="card-icon mobile">👤</div>
+          <div><h3>Profil</h3><p>Pengaturan akun mobile</p></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>CivicReport HTML Export • Dibuat untuk konversi HTML → Figma Design</p>
+    </div>
+  </div>
+</body>
+</html>
